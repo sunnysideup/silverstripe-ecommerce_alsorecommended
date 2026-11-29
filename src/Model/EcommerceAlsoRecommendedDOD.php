@@ -67,7 +67,7 @@ class EcommerceAlsoRecommendedDOD extends Extension
                         $owner->EcommerceRecommendedProducts(),
                         GridFieldConfigForProducts::create()
                             ->removeComponentsByType(GridFieldArchiveAction::class)
-                            ->addComponent(new GridFieldSortableRows('SortOrder'))
+                            ->addComponent(GridFieldSortableRows::create('SortOrder'))
                     ),
                     GridField::create(
                         'RecommendedFor',
