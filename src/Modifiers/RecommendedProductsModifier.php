@@ -94,7 +94,7 @@ class RecommendedProductsModifier extends OrderModifier
     }
 
     #[Override]
-    public function getModifierForm(Controller $optionalController = null, Validator $optionalValidator = null): ?RecommendedProductsModifierForm
+    public function getModifierForm(?Controller $optionalController = null, ?Validator $optionalValidator = null): ?RecommendedProductsModifierForm
     {
         if ($this->ShowForm()) {
             return RecommendedProductsModifierForm::create($optionalController, 'RecommendedProducts', FieldList::create(), FieldList::create(), $optionalValidator, $this->recommendedBuyables);
