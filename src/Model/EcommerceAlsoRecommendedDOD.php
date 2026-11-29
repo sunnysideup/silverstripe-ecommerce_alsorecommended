@@ -7,11 +7,13 @@ use SilverStripe\ORM\ManyManyList;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\ORM\DataList;
+use SilverStripe\ORM\DB;
 use SilverStripe\Versioned\GridFieldArchiveAction;
 use Sunnysideup\Ecommerce\Api\ArrayMethods;
 use Sunnysideup\Ecommerce\Config\EcommerceConfig;
 use Sunnysideup\Ecommerce\Forms\Gridfield\Configs\GridFieldConfigForProducts;
 use Sunnysideup\Ecommerce\Pages\Product;
+use UndefinedOffset\SortableGridField\Forms\GridFieldSortableRows;
 
 /**
  * Class \Sunnysideup\EcommerceAlsoRecommended\Model\EcommerceAlsoRecommendedDOD
@@ -30,6 +32,26 @@ class EcommerceAlsoRecommendedDOD extends Extension
         'RecommendedFor' => Product::class,
     ];
 
+    private static $many_many_extraFields = [
+        'EcommerceRecommendedProducts' => [
+            'SortOrder' => 'Int',
+        ],
+    ];
+
+    public function augmentDatabase(): void
+    {
+
+        // Default join table format is {OwnerClass}_{RelationName}
+        DB::require_index(
+            'Product_EcommerceRecommendedProducts',
+            'SortOrder',
+            [
+                'type' => 'index',
+                'columns' => ['SortOrder'],
+            ]
+        );
+    }
+
     private static $max_number_of_recommended_products = 20;
 
     public function updateCMSFields(FieldList $fields)
@@ -41,14 +63,15 @@ class EcommerceAlsoRecommendedDOD extends Extension
                 [
                     GridField::create(
                         'EcommerceRecommendedProducts',
-                        'Also Recommended Products',
+                        'Also Recommended Products (if you buy this, also get ...)',
                         $owner->EcommerceRecommendedProducts(),
                         GridFieldConfigForProducts::create()
                             ->removeComponentsByType(GridFieldArchiveAction::class)
+                            ->addComponent(new GridFieldSortableRows('SortOrder'))
                     ),
                     GridField::create(
                         'RecommendedFor',
-                        'Recommended For',
+                        'Recommended For (if you bought something else, we would recommend this)',
                         $owner->RecommendedFor(),
                         GridFieldConfigForProducts::create()
                             ->removeComponentsByType(GridFieldArchiveAction::class)
@@ -69,7 +92,7 @@ class EcommerceAlsoRecommendedDOD extends Extension
         $owner = $this->getOwner();
         $list = $owner->EcommerceRecommendedProducts()
             ->sort(['PopularityRank' => 'ASC'])
-            ->limit($this->getOwner()->config()->get('max_number_of_recommended_products'));
+            ->limit($owner->config()->get('max_number_of_recommended_products'));
 
         return $this->addAllowPurchaseFilter($list);
     }
@@ -86,7 +109,7 @@ class EcommerceAlsoRecommendedDOD extends Extension
         $list = $owner->RecommendedFor()
             ->sort(['PopularityRank' => 'ASC'])
             ->exclude(['ID' => ArrayMethods::filter_array($owner->EcommerceRecommendedProducts()->columnUnique())])
-            ->limit($this->getOwner()->config()->get('max_number_of_recommended_products'));
+            ->limit($owner->config()->get('max_number_of_recommended_products'));
 
         return $this->addAllowPurchaseFilter($list);
     }
@@ -99,4 +122,11 @@ class EcommerceAlsoRecommendedDOD extends Extension
 
         return $list;
     }
+
+    public function EcommerceRecommendedProducts()
+    {
+        $owner = $this->getOwner();
+        return $owner->getManyManyComponents('EcommerceRecommendedProducts')->sort('SortOrder');
+    }
+
 }
