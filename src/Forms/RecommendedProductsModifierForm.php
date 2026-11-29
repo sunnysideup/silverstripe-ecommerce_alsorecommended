@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EcommerceAlsoRecommended\Forms;
 
+use SilverStripe\Model\ArrayData;
 use SilverStripe\Control\Controller;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Convert;
@@ -12,7 +13,6 @@ use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\ORM\FieldType\DBField;
-use SilverStripe\View\ArrayData;
 use SilverStripe\View\Requirements;
 use Sunnysideup\Ecommerce\Api\ShoppingCart;
 use Sunnysideup\Ecommerce\Forms\OrderModifierForm;
@@ -104,7 +104,7 @@ class RecommendedProductsModifierForm extends OrderModifierForm
         $error = 0;
         foreach ($data as $key => $value) {
             if (1 === $value) {
-                list($className, $id) = explode('|', $key);
+                [$className, $id] = explode('|', $key);
 
                 if (class_exists($className) && (int) $id === $id) {
                     $buyable = $className::get_by_id($id);

@@ -2,11 +2,10 @@
 
 namespace Sunnysideup\EcommerceAlsoRecommended\Modifiers;
 
+use SilverStripe\Model\List\ArrayList;
+use SilverStripe\Forms\Validation\Validator;
 use SilverStripe\Control\Controller;
 use SilverStripe\Forms\FieldList;
-use SilverStripe\Forms\Form;
-use SilverStripe\Forms\Validator;
-use SilverStripe\ORM\ArrayList;
 use Sunnysideup\Ecommerce\Model\OrderModifier;
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\EcommerceAlsoRecommended\Forms\RecommendedProductsModifierForm;
@@ -86,7 +85,7 @@ class RecommendedProductsModifier extends OrderModifier
         return false;
     }
 
-    public function getModifierForm(Controller $optionalController = null, Validator $optionalValidator = null): ?RecommendedProductsModifierForm
+    public function getModifierForm(?Controller $optionalController = null, ?Validator $optionalValidator = null): ?RecommendedProductsModifierForm
     {
         if ($this->ShowForm()) {
             return new RecommendedProductsModifierForm(
