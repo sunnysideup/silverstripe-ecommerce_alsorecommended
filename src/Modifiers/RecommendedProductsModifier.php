@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EcommerceAlsoRecommended\Modifiers;
 
+use Sunnysideup\Ecommerce\Model\Order;
 use Override;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Forms\Validation\Validator;
@@ -51,7 +52,7 @@ class RecommendedProductsModifier extends OrderModifier
             $this->recommendedBuyables = ArrayList::create();
             $inCartIDArray = [];
             $order = $this->getOrderCached();
-            if ($order && $order->getTotalItems()) {
+            if ($order instanceof Order && $order->getTotalItems()) {
                 $items = $order->Items();
                 foreach ($items as $item) {
                     $buyable = $item->getBuyableCached();

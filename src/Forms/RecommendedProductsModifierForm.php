@@ -71,7 +71,7 @@ class RecommendedProductsModifierForm extends OrderModifierForm
 
                     $priceAsMoney = EcommerceCurrency::get_money_object_from_order_currency($buyable->calculatedPrice());
                     $pricePart = '<span class="firstPart">' . $priceAsMoney->NiceLongSymbol() . '</span>';
-                    $title = '<a href="' . $buyable->Link() . '">' . $buyable->Title . '</a>' . $pricePart . $imagePart . '';
+                    $title = '<a href="' . $buyable->Link() . '">' . Convert::raw2xml($buyable->Title) . '</a>' . $pricePart . $imagePart . '';
                     $newField = CheckboxField::create($buyable->ClassName . '|' . $buyable->ID, DBField::create_field(
                         'HTMLText',
                         $title
@@ -101,10 +101,11 @@ class RecommendedProductsModifierForm extends OrderModifierForm
         $count = 0;
         $error = 0;
         foreach ($data as $key => $value) {
-            if (1 === $value) {
-                [$className, $id] = explode('|', (string) $key);
+            if (in_array($value, [1, '1', true, 'on'], true) && str_contains((string) $key, '|')) {
+                [$className, $id] = explode('|', (string) $key, 2);
+                $id = (int) $id;
 
-                if (class_exists($className) && (int) $id === $id) {
+                if (class_exists($className) && is_subclass_of($className, \SilverStripe\ORM\DataObject::class) && $id > 0) {
                     $buyable = $className::get_by_id($id);
                     if ($buyable && $buyable->canPurchase()) {
                         ++$count;
