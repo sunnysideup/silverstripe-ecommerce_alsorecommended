@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EcommerceAlsoRecommended\Forms;
 
+use SilverStripe\ORM\DataObject;
 use SilverStripe\Model\ArrayData;
 use SilverStripe\Control\Controller;
 use SilverStripe\Core\Config\Config;
@@ -105,7 +106,7 @@ class RecommendedProductsModifierForm extends OrderModifierForm
                 [$className, $id] = explode('|', (string) $key, 2);
                 $id = (int) $id;
 
-                if (class_exists($className) && is_subclass_of($className, \SilverStripe\ORM\DataObject::class) && $id > 0) {
+                if (class_exists($className) && is_subclass_of($className, DataObject::class) && $id > 0) {
                     $buyable = $className::get_by_id($id);
                     if ($buyable && $buyable->canPurchase()) {
                         ++$count;
