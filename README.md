@@ -8,13 +8,47 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/ecommerce_alsorecommended/d/monthly)](https://packagist.org/packages/sunnysideup/ecommerce_alsorecommended)
 
 
-## Documentation
+## TL;DR
 
+This module adds the "also recommended" feature
+to e-commerce.  For example, when a customer
+purchases a laptop, this module could recommend the
+customer to add an extended warranty.
 
+### Developers
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/ecommerce_alsorecommended/classes.xhtml)
+Nicolaas Francken [at] sunnysideup.co.nz
+
+### Documentation
+
+Please contact author for more details.
+
+Any bug reports and/or feature requests will be
+looked at
+
+We are also very happy to provide personalised support
+for this module in exchange for a small donation.
+
+### Requirements
+
+see composer.json
+
+### Project Home
+
+See http://code.google.com/p/silverstripe-ecommerce
+
+### Demo
+
+See http://www.silverstripe-ecommerce.com
+
+### Installation Instructions
+
+1. Find out how to add modules to SS and add module as per usual.
+
+2. Review configs and add entries to app/_config/config.yml
+(or similar) as necessary.
+In the _config/ folder of this module
+you can usually find some examples of config options (if any).
 
 
 ## Requirements
